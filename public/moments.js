@@ -10,7 +10,10 @@ function overlay(content, label) {
   return el;
 }
 export async function telescopicIntro(slug, imageUrl, name, ready=Promise.resolve()) {
-  const el = overlay(`<div class="crane-stage">
+  const printIntro = slug === 'eureka3';
+  const el = printIntro
+    ? overlay('<div class="crane-stage"><img class="print-logo" alt=""></div>', 'Accesso Eureka3')
+    : overlay(`<div class="crane-stage">
     <svg aria-hidden="true" viewBox="0 0 300 108" class="handler-art">
 <g transform="translate(75 73) rotate(-18)">
  <g class="handler-slider"><path fill="#344a78" d="M40-5h90v9H40z"/>
@@ -22,7 +25,7 @@ export async function telescopicIntro(slug, imageUrl, name, ready=Promise.resolv
 <g fill="#18263b" stroke="#34455c" stroke-width="3"><circle cx="60" cy="88" r="13"/><circle cx="121" cy="88" r="15"/></g>
 <g fill="#e4eaf1"><circle cx="60" cy="88" r="6"/><circle cx="121" cy="88" r="7"/></g></svg><img class="crane-logo" alt=""></div>`, "Accesso "+name);
   try {
-    el.classList.add(slug==="rimac" ? "rimac-intro" : "titocci-intro");
+    el.classList.add(printIntro ? "eureka3-intro" : slug==="rimac" ? "rimac-intro" : "titocci-intro");
     const logo = el.querySelector('img');
     logo.alt=name;
     if(imageUrl){logo.src=imageUrl;}else{const label=document.createElement('strong');label.className='customer-name';label.textContent=name;el.querySelector('.crane-stage').append(label);logo.hidden=true;}

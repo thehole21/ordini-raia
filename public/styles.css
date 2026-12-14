@@ -110,3 +110,47 @@ body.rimac{--customer-ink:#292729;--customer-accent:#302e30;--customer-badge:#ff
 .nav-count,.cart-float b{background:var(--customer-badge);color:var(--customer-ink)}
 .cart-float{box-shadow:0 6px 28px color-mix(in srgb,var(--customer-ink) 30%,transparent)}
 body:not(.signed-out) :is(button,input,select,textarea):focus-visible{outline-color:var(--customer-accent)}
+
+/* Eureka3 — print registration */
+.eureka3 {
+  --customer-ink: #17191e;
+  --customer-accent: #4285f4;
+  --customer-badge: #e0edff;
+  --card-title: #17191e;
+  background: #f7f7f7;
+  color: var(--customer-ink);
+  padding-bottom: 90px;
+}
+.eureka3 header {
+  padding: 22px 24px;
+  background: white;
+  border-radius: 16px;
+  border-bottom: 4px solid var(--customer-accent);
+}
+.eureka3 header img {display:block;width:clamp(132px,22vw,195px)}
+.eureka3 nav button {background:#fff;color:#20242a;border:1px solid #dfe4eb;border-radius:24px}
+.eureka3 nav [aria-current=page] {background:var(--brand);color:white}
+.eureka3 .artwork {background:white}
+.eureka3 .product {box-shadow:0 6px 20px #1118270a}
+.eureka3-intro::backdrop {background:white}
+.eureka3-intro .crane-stage {width:min(60vw,250px);aspect-ratio:125/35}
+.eureka3-intro .print-logo {display:block;width:100%;height:auto;transform-origin:top left}
+@media (prefers-reduced-motion:no-preference) {
+  .eureka3-intro .print-logo {animation:print-register 1.4s ease both}
+  .eureka3-intro .crane-stage::after {
+    content:"";position:absolute;inset:-22px -12px auto;height:4px;
+    background:linear-gradient(90deg,#00aeef 25%,#ec008c 25% 50%,#ffda00 50% 75%,#151515 75%);
+    animation:print-pass 1.4s ease both;
+  }
+  @keyframes print-pass {
+    0% {transform:scaleX(0)}
+    20% {transform:scaleX(1)}
+    78% {top:calc(100% + 17px);opacity:1}
+    100% {top:calc(100% + 17px);opacity:0;transform:scaleX(.2)}
+  }
+  @keyframes print-register {
+    0%,20% {clip-path:inset(-12px -12px 110%);filter:drop-shadow(-6px 0 #00aeef) drop-shadow(6px 0 #ec008c)}
+    73% {clip-path:inset(-12px);filter:drop-shadow(-3px 0 #00aeef) drop-shadow(3px 0 #ec008c)}
+    100% {clip-path:inset(-12px);filter:none}
+  }
+}
